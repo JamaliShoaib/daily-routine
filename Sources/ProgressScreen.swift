@@ -17,6 +17,16 @@ struct ProgressScreen: View {
                     Text("A day counts when you finish at least \(store.data.settings.streakPercent)% of it.")
                 }
                 Section("Last 5 weeks") { grid }
+                Section {
+                    NavigationLink { WeightView() } label: {
+                        HStack {
+                            Label("Weight log", systemImage: "scalemass")
+                            Spacer()
+                            Text(store.weights.last.map { "\($0.kg.formatted()) kg" } ?? "Add")
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
                 Section("Streak by area") {
                     ForEach(Area.allCases) { area in
                         HStack {

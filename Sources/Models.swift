@@ -84,6 +84,8 @@ struct AppData: Codable {
     var plan = AppData.starterPlan
     var habits = [Habit(name: "Read for 10 minutes"), Habit(name: "No phone before bed")]
     var days: [String: DayLog] = [:]
+    /// Optional, so data saved before the weight log existed still opens.
+    var weights: [WeightEntry]?
 
     static let starterPlan: [DayPlan] = [
         DayPlan(title: "Legs", exercises: [

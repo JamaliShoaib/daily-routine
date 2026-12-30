@@ -54,6 +54,7 @@ struct WorkoutView: View {
             if !exercise.note.isEmpty {
                 Text(exercise.note).font(.subheadline).foregroundStyle(.secondary)
             }
+            GuideView(name: exercise.name)
             if exercise.unit != .reps {
                 Button("Start \(exercise.amount) \(exercise.unit.short) timer", systemImage: "timer") {
                     let seconds = exercise.unit == .minutes ? exercise.amount * 60 : exercise.amount
@@ -146,6 +147,7 @@ struct PlanEditor: View {
                         ForEach(ExerciseUnit.allCases) { Text($0.rawValue.capitalized).tag($0) }
                     }
                     TextField("Note", text: $exercise.note)
+                    GuideView(name: exercise.name)
                     Button("Remove exercise", role: .destructive) {
                         let id = exercise.id
                         store.data.plan[index].exercises.removeAll { $0.id == id }
